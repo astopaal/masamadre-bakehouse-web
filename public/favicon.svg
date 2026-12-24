@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Geçici: gerçek logo gelince değişecek. Renkler tokens.css içindeki murekkep ve un. -->
+  <rect width="32" height="32" rx="4" fill="#1f3f66" />
+  <path d="M8 24V9l8 10 8-10v15" fill="none" stroke="#f2f3ef" stroke-width="3.5" />
+</svg>

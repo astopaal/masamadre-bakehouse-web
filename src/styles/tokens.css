@@ -1,0 +1,25 @@
+:root {
+  --un: #f2f3ef;
+  --hamur: #e4ddcb;
+  --kabuk: #2a1a12;
+  --kul: #5c524b;
+  --murekkep: #1f3f66;
+  --basak: #d6a23e;
+
+  --font-baslik: "Bricolage Grotesque Variable", sans-serif;
+  --font-metin: "Literata Variable", serif;
+
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.18rem + 0.35vw, 1.5rem);
+  --step-2: clamp(1.56rem, 1.4rem + 0.8vw, 2.125rem);
+  --step-3: clamp(2.2rem, 1.7rem + 2.4vw, 4rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 3rem;
+  --space-5: clamp(4rem, 3rem + 5vw, 7rem);
+
+  --olcu: 65ch;
+  --radius: 4px;
+}

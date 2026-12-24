@@ -1,0 +1,79 @@
+---
+import { instagramUrl, site, whatsappLink } from "../data/site";
+
+const orderUrl = whatsappLink(site.whatsapp, "Merhaba, sipariş vermek istiyorum.");
+---
+
+<footer>
+  <div class="kapsayici">
+    <dl>
+      <div>
+        <dt>Adres</dt>
+        <dd>{site.address}</dd>
+        {
+          site.mapUrl && (
+            <dd>
+              <a href={site.mapUrl}>Haritada aç</a>
+            </dd>
+          )
+        }
+      </div>
+      <div>
+        <dt>Saatler</dt>
+        <dd>{site.hours}</dd>
+      </div>
+      <div>
+        <dt>İletişim</dt>
+        <dd><a href={orderUrl}>WhatsApp'tan sipariş ver</a></dd>
+        <dd><a href={instagramUrl}>Instagram: @{site.instagram}</a></dd>
+      </div>
+    </dl>
+    <p class="alt"><a href="/gizlilik/">Gizlilik</a></p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-block: var(--space-4);
+    background: var(--kabuk);
+    color: var(--un);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+  }
+
+  a:focus-visible {
+    outline-color: var(--basak);
+  }
+
+  dl {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  dt {
+    font-family: var(--font-baslik);
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .alt {
+    margin-top: var(--space-3);
+  }
+
+  @media (min-width: 48rem) {
+    dl {
+      grid-template-columns: 2fr 1.5fr 2fr;
+      gap: var(--space-4);
+    }
+  }
+</style>

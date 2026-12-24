@@ -1,0 +1,90 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--un);
+  color: var(--kabuk);
+  font-family: var(--font-metin);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-baslik);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--step-3);
+}
+
+h2 {
+  font-size: var(--step-2);
+}
+
+h3 {
+  font-size: var(--step-1);
+}
+
+p {
+  max-width: var(--olcu);
+  margin: 0;
+}
+
+a {
+  color: var(--murekkep);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--murekkep);
+  outline-offset: 3px;
+}
+
+.kapsayici {
+  width: min(100% - 2 * var(--space-2), 72rem);
+  margin-inline: auto;
+}
+
+.buton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--murekkep);
+  color: var(--un);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.buton:hover {
+  background: var(--kabuk);
+  text-decoration: underline;
+}
+
+.buton:active {
+  text-decoration-thickness: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .buton {
+    transition: background-color 120ms ease-out;
+  }
+}

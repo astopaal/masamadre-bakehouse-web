@@ -1,0 +1,94 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { gunMetni } from "../data/gunler";
+import { site, whatsappLink } from "../data/site";
+
+interface Props {
+  ekmekler: CollectionEntry<"ekmekler">["data"][];
+}
+
+const { ekmekler } = Astro.props;
+const tl = new Intl.NumberFormat("tr-TR", {
+  style: "currency",
+  currency: "TRY",
+  trailingZeroDisplay: "stripIfInteger",
+});
+
+const satirlar = ekmekler.map(({ ad, gunler, gramaj, fiyat }) => ({
+  ad,
+  ayrinti: [gunler && gunMetni(gunler), gramaj && `${gramaj} g`, fiyat && tl.format(fiyat)]
+    .filter(Boolean)
+    .join(", "),
+  askUrl: whatsappLink(site.whatsapp, `Merhaba, ${ad} hakkında bilgi almak istiyorum.`),
+}));
+---
+
+<section class="kapsayici" aria-labelledby="ekmekler">
+  <h2 id="ekmekler">Ekmeklerimiz</h2>
+  {
+    satirlar.length > 0 ? (
+      <>
+        <p>
+          Gramaj, fiyat, çıktığı günler ve içindekiler için WhatsApp'tan yaz. Alerjin varsa sipariş
+          vermeden önce mutlaka sor.
+        </p>
+        <ul>
+          {satirlar.map(({ ad, ayrinti, askUrl }) => (
+            <li>
+              <h3>{ad}</h3>
+              {ayrinti && <p class="ayrinti">{ayrinti}</p>}
+              <a href={askUrl} aria-label={`WhatsApp'tan bilgi al: ${ad}`}>
+                WhatsApp'tan bilgi al
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : (
+      <p>Ekmek listesi hazırlanıyor.</p>
+    )
+  }
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-5);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--kabuk);
+    list-style: none;
+  }
+
+  li {
+    padding-block: var(--space-2) var(--space-1);
+    border-top: 1px solid var(--kabuk);
+  }
+
+  .ayrinti {
+    color: var(--kul);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (min-width: 48rem) {
+    li {
+      display: flex;
+      gap: var(--space-3);
+      align-items: center;
+      padding-block: var(--space-1);
+    }
+
+    h3 {
+      flex: 1;
+    }
+  }
+</style>

@@ -1,26 +1,32 @@
 ---
-// Geçici sayfa: asıl ana sayfa /sayfa-olustur ile hazırlanacak.
+import { getCollection } from "astro:content";
+import BakeTimeline from "../components/BakeTimeline.astro";
+import BreadList from "../components/BreadList.astro";
+import Hero from "../components/Hero.astro";
+import { firinSaati } from "../data/firin-saati";
+import { instagramUrl, site } from "../data/site";
 import Base from "../layouts/Base.astro";
-import { site } from "../data/site";
+
+const yayindakiler = await getCollection("ekmekler", ({ data }) => data.yayinda);
+const ekmekler = yayindakiler
+  .map(({ data }) => data)
+  .sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
+
+const bakery = {
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  name: site.name,
+  address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "TR" },
+  sameAs: [instagramUrl],
+};
 ---
 
 <Base
   title={`${site.kind}, ${site.city}`}
-  description="Masa Madre Bakehouse, İzmir'de butik ekşi maya fırını."
+  description="Masa Madre Bakehouse, İzmir'de butik ekşi maya fırını. Ekmeklerimizi gör, WhatsApp'tan sipariş ver."
 >
-  <section class="kapsayici">
-    <h1>{site.name}</h1>
-    <p>{site.kind}, {site.city}.</p>
-  </section>
+  <Hero gunler={ekmekler.flatMap(({ gunler }) => gunler ?? [])} />
+  <BreadList ekmekler={ekmekler} />
+  <BakeTimeline adimlar={firinSaati} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(bakery)} />
 </Base>
-
-<style>
-  section {
-    padding-block: var(--space-5);
-  }
-
-  p {
-    margin-top: var(--space-2);
-    font-size: var(--step-1);
-  }
-</style>

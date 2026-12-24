@@ -31,6 +31,7 @@ h1 {
 }
 
 h2 {
+  scroll-margin-top: var(--space-3);
   font-size: var(--step-2);
 }
 

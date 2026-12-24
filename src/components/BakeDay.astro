@@ -1,0 +1,30 @@
+---
+import { gunMetni, siraliGunAdlari, type Gun } from "../data/gunler";
+
+interface Props {
+  gunler: Gun[];
+}
+
+const { gunler } = Astro.props;
+---
+
+<p data-gunler={siraliGunAdlari(gunler).join(" ")}>Fırın günleri: {gunMetni(gunler)}</p>
+
+<script>
+  // Site statik olduğu için "bugün" derlemede değil, ziyaret anında hesaplanır.
+  const satir = document.querySelector<HTMLElement>("[data-gunler]");
+  const firinGunleri = satir?.dataset.gunler?.split(" ") ?? [];
+  const birGun = 24 * 60 * 60 * 1000;
+
+  const gelecekGunler = Array.from({ length: 7 }, (_, fark) =>
+    new Date(Date.now() + fark * birGun)
+      .toLocaleDateString("tr-TR", { weekday: "long", timeZone: "Europe/Istanbul" })
+      .toLocaleLowerCase("tr-TR"),
+  );
+  const siradaki = gelecekGunler.find((gun) => firinGunleri.includes(gun));
+
+  if (satir && siradaki) {
+    satir.textContent =
+      siradaki === gelecekGunler[0] ? "Bugün fırın günü" : `Sıradaki fırın günü: ${siradaki}`;
+  }
+</script>

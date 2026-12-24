@@ -1,7 +1,5 @@
 ---
-import { instagramUrl, site, whatsappLink } from "../data/site";
-
-const orderUrl = whatsappLink(site.whatsapp, "Merhaba, sipariş vermek istiyorum.");
+import { instagramUrl, orderUrl, site } from "../data/site";
 ---
 
 <footer>
@@ -35,19 +33,13 @@ const orderUrl = whatsappLink(site.whatsapp, "Merhaba, sipariş vermek istiyorum
 <style>
   footer {
     padding-block: var(--space-4);
-    background: var(--kabuk);
-    color: var(--un);
+    background: var(--hamur);
   }
 
   a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: inherit;
-  }
-
-  a:focus-visible {
-    outline-color: var(--basak);
   }
 
   dl {

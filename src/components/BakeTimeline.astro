@@ -1,0 +1,128 @@
+---
+import type { Adim } from "../data/firin-saati";
+
+interface Props {
+  adimlar: Adim[];
+}
+
+const { adimlar } = Astro.props;
+// Her sütuna adı sığacak kadar yer ayrılır, kalan yer en uzun süreye göre orantılı dağıtılır.
+// Yüzde sınırı, adım sayısı artınca satırın taşmasını önler. Son adımdan sonra çizgi yoktur.
+const enAzGenislik = `min(10rem, ${100 / adimlar.length}%)`;
+const kolonlar = adimlar
+  .map(({ saat }, i) =>
+    i === adimlar.length - 1
+      ? `minmax(${enAzGenislik}, 12rem)`
+      : `minmax(${enAzGenislik}, ${saat?.enCok ?? 0}fr)`,
+  )
+  .join(" ");
+---
+
+<section aria-labelledby="firin-saati">
+  <div class="kapsayici">
+    <h2 id="firin-saati">Fırın saati</h2>
+    <ol style={`--kolonlar: ${kolonlar}`}>
+      {
+        adimlar.map(({ ad, aciklama, saat }) => (
+          <li style={`--saat: ${saat?.enCok ?? 0}`}>
+            <h3>{ad}</h3>
+            {saat && (
+              <p class="sure">
+                {saat.enAz}–{saat.enCok} saat
+              </p>
+            )}
+            <p>{aciklama}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  section {
+    --nokta: 1rem;
+    --cizgi: 3px;
+
+    padding-block: var(--space-5);
+    background: var(--kabuk);
+    color: var(--un);
+  }
+
+  .kapsayici {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  ol {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Mobilde çizgi dikeydir; 1 saat, --space-1'in yarısı kadar uzatır. */
+  li {
+    position: relative;
+    padding-left: var(--space-4);
+    padding-bottom: calc(var(--space-3) + var(--saat) / 2 * var(--space-1));
+  }
+
+  li:last-child {
+    padding-bottom: 0;
+  }
+
+  .sure {
+    font-size: var(--step-1);
+  }
+
+  li::before,
+  li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    background: var(--basak);
+  }
+
+  li::before {
+    top: 0.35rem;
+    left: 0;
+    width: var(--nokta);
+    height: var(--nokta);
+    border-radius: 50%;
+  }
+
+  li:not(:last-child)::after {
+    top: 0.35rem;
+    bottom: -0.35rem;
+    left: calc((var(--nokta) - var(--cizgi)) / 2);
+    width: var(--cizgi);
+  }
+
+  @media (min-width: 64rem) {
+    ol {
+      grid-template-columns: var(--kolonlar);
+    }
+
+    li,
+    li:last-child {
+      padding: var(--space-4) var(--space-2) 0 0;
+    }
+
+    /* Dar sütunda uzun adım adı kelime ortasından bölünmesin. */
+    h3 {
+      font-size: var(--step-0);
+    }
+
+    li::before {
+      top: 0;
+    }
+
+    li:not(:last-child)::after {
+      top: calc((var(--nokta) - var(--cizgi)) / 2);
+      bottom: auto;
+      left: 0;
+      width: 100%;
+      height: var(--cizgi);
+    }
+  }
+</style>

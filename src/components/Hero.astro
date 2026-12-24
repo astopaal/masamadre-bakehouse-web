@@ -1,0 +1,77 @@
+---
+import type { Gun } from "../data/gunler";
+import { orderUrl } from "../data/site";
+import BakeDay from "./BakeDay.astro";
+import PhotoPlaceholder from "./PhotoPlaceholder.astro";
+
+interface Props {
+  gunler: Gun[];
+}
+
+const { gunler } = Astro.props;
+---
+
+<section>
+  <div class="metin">
+    <h1>İzmir'de ekşi mayayla ekmek pişiriyoruz</h1>
+    {
+      gunler.length > 0 && (
+        <div class="gun">
+          <BakeDay gunler={gunler} />
+        </div>
+      )
+    }
+    <a class="buton" href={orderUrl}>WhatsApp'tan sipariş ver</a>
+  </div>
+  <div class="foto">
+    <PhotoPlaceholder konu="ekmek kesiti" />
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns:
+      minmax(var(--space-2), 1fr) minmax(0, 36rem) minmax(0, 36rem)
+      minmax(var(--space-2), 1fr);
+  }
+
+  .metin {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+    padding-top: var(--space-3);
+  }
+
+  /* balance, dar ekranda "mayayla" kelimesini tek başına bırakıyor. */
+  h1 {
+    text-wrap: wrap;
+  }
+
+  .gun {
+    font-size: var(--step-1);
+  }
+
+  .foto {
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 2;
+  }
+
+  @media (min-width: 48rem) {
+    .metin {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: end;
+      gap: var(--space-3);
+      padding: var(--space-4) var(--space-4) var(--space-4) 0;
+    }
+
+    .foto {
+      grid-column: 3 / -1;
+      aspect-ratio: auto;
+      min-height: 32rem;
+    }
+  }
+</style>

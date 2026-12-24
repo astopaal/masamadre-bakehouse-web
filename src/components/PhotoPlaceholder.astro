@@ -1,0 +1,22 @@
+---
+interface Props {
+  konu: string;
+}
+
+const { konu } = Astro.props;
+---
+
+<div>
+  <p>Fotoğraf eklenecek: {konu}</p>
+</div>
+
+<style>
+  div {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: var(--space-2);
+    background: var(--hamur);
+    color: var(--kul);
+  }
+</style>

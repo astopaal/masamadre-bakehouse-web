@@ -23,3 +23,5 @@ export const instagramUrl = `https://www.instagram.com/${site.instagram}/`;
 
 export const whatsappLink = (numara: string, mesaj: string) =>
   `https://wa.me/${numara}?text=${encodeURIComponent(mesaj)}`;
+
+export const orderUrl = whatsappLink(site.whatsapp, "Merhaba, sipariş vermek istiyorum.");

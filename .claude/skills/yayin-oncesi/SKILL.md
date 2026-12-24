@@ -9,7 +9,7 @@ Her maddeyi GEÇTİ / KALDI ve kanıtıyla raporla. Kontrol edemediğine GEÇTİ
 
 - [ ] `npm run check` ve `npm run build` hatasız
 - [ ] `grep -rn "DOLDUR" src dist` boş
-- [ ] Yayındaki her ürünün içindekiler ve alerjeni kullanıcı onaylı
+- [ ] Ürün listesinde alerji uyarısı görünüyor; siteye yazılmış içindekiler ve alerjen bilgisi varsa kullanıcı onaylı
 - [ ] Telefon, WhatsApp ve harita bağlantıları doğru (kullanıcı gerçek telefonda dener)
 - [ ] 360 px'te yatay kaydırma yok
 - [ ] Klavye ile tüm bağlantılara ulaşılıyor

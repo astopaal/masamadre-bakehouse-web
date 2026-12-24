@@ -2,7 +2,7 @@
 import { site } from "../data/site";
 
 const links = [
-  { href: "/ekmekler/", label: "Ekmekler" },
+  { href: "/#ekmekler", label: "Ekmekler" },
   { href: "/hikayemiz/", label: "Hikâyemiz" },
 ];
 const { pathname } = Astro.url;
@@ -59,7 +59,7 @@ const { pathname } = Astro.url;
   }
 
   .link[aria-current] {
-    text-decoration: underline 3px var(--basak);
+    text-decoration: underline 3px var(--murekkep);
   }
 
   nav {

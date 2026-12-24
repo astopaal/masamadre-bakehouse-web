@@ -2,7 +2,8 @@
 
 ## Gıda bilgisi
 - Alerjen ve içindekiler bilgisi tahmin edilmez. Yanlış bilgi müşteriye zarar verebilir.
-- Her ürün sayfasında içindekiler ve alerjenler görünür.
+- Gramaj, fiyat, günler, içindekiler ve alerjen sitede zorunlu değildir; müşteri WhatsApp'tan sorar (kullanıcı kararı, 2026-12-24). Siteye yazılacaksa önce kullanıcı onaylar.
+- Ürün listesinde, alerjisi olanın sipariş vermeden önce sorması gerektiği her zaman görünür.
 - "Glütensiz", "sağlıklı", "katkısız", "sindirimi kolay" gibi iddialar kullanıcı belge/onay vermeden yazılmaz.
 
 ## Gizlilik (KVKK)

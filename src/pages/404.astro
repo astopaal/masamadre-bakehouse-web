@@ -1,0 +1,37 @@
+---
+import SleepingDough from "../components/SleepingDough.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Sayfa bulunamadı" description="Aradığın sayfa bulunamadı. Ekmeklerimize ana sayfadan bakabilirsin.">
+  <section>
+    <svg viewBox="0 0 320 240" aria-hidden="true"><SleepingDough /></svg>
+    <h1>Bu sayfada ekmek yok</h1>
+    <p>Adres yanlış yazılmış olabilir.</p>
+    <a href="/#ekmekler">Ekmeklere bak</a>
+  </section>
+</Base>
+
+<style>
+  section {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: center;
+    margin: var(--space-1);
+    padding: calc(var(--menu) + var(--space-4)) var(--space-2) var(--space-5);
+    border-radius: var(--kose-buyuk);
+    background: var(--tereyagi);
+    text-align: center;
+  }
+
+  svg {
+    width: min(60%, 16rem);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+  }
+</style>

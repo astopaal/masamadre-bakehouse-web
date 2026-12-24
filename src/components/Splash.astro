@@ -1,0 +1,90 @@
+---
+import { site } from "../data/site";
+import SleepingDough from "./SleepingDough.astro";
+---
+
+<script is:inline>
+  // Açılış oturumda bir kez oynar; sayfa içi bağlantıyla gelen beklemez.
+  try {
+    if (location.hash || sessionStorage.getItem("acilis")) {
+      document.documentElement.classList.add("acilis-goruldu");
+    }
+    sessionStorage.setItem("acilis", "1");
+  } catch {}
+</script>
+
+<div class="perde" aria-hidden="true">
+  <svg class="hamur" viewBox="0 0 320 240"><SleepingDough /></svg>
+  <p>{site.name}</p>
+</div>
+
+<style>
+  /* Animasyon çalışmazsa perde hiç görünmez, sayfayı kapatamaz. */
+  .perde {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: var(--space-3);
+    background: var(--leylak);
+    visibility: hidden;
+  }
+
+  .hamur {
+    width: min(60vw, 20rem);
+    transform-origin: 50% 95%;
+  }
+
+  p {
+    font-family: var(--font-baslik);
+    font-size: var(--step-1);
+    font-weight: 900;
+  }
+
+  :global(.acilis-goruldu) .perde {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .perde {
+      animation: perde 550ms cubic-bezier(0.7, 0, 0.3, 1) 1150ms both;
+    }
+
+    .hamur {
+      animation: kabar 950ms ease-in-out 100ms both;
+    }
+  }
+
+  @keyframes perde {
+    from {
+      visibility: visible;
+      border-radius: 0;
+    }
+
+    to {
+      visibility: hidden;
+      border-radius: 0 0 50% 50%;
+      transform: translateY(-101%);
+    }
+  }
+
+  @keyframes kabar {
+    from {
+      transform: scale(0.75, 0.3);
+    }
+
+    55% {
+      transform: scale(0.96, 1.1);
+    }
+
+    78% {
+      transform: scale(1.04, 0.95);
+    }
+
+    to {
+      transform: none;
+    }
+  }
+</style>

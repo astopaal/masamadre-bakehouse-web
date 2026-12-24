@@ -1,17 +1,24 @@
 ---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.webp";
 import { instagramUrl, orderUrl, site } from "../data/site";
 ---
 
 <footer>
   <div class="kapsayici">
+    <div class="siparis">
+      <Image class="logo" src={logo} alt="" width={128} densities={[1, 2]} />
+      <p>Canın ekmek mi çekti?</p>
+      <a class="buton" href={orderUrl}>WhatsApp'tan sipariş ver</a>
+    </div>
     <dl>
       <div>
         <dt>Adres</dt>
-        <dd>{site.address}</dd>
+        <dd>{`${site.district}, ${site.city}`}</dd>
         {
           site.mapUrl && (
             <dd>
-              <a href={site.mapUrl}>Haritada aç</a>
+              <a class="link" href={site.mapUrl}>Haritada aç</a>
             </dd>
           )
         }
@@ -21,22 +28,46 @@ import { instagramUrl, orderUrl, site } from "../data/site";
         <dd>{site.hours}</dd>
       </div>
       <div>
-        <dt>İletişim</dt>
-        <dd><a href={orderUrl}>WhatsApp'tan sipariş ver</a></dd>
-        <dd><a href={instagramUrl}>Instagram: @{site.instagram}</a></dd>
+        <dt>Instagram</dt>
+        <dd><a class="link" href={instagramUrl}>@{site.instagram}</a></dd>
       </div>
     </dl>
-    <p class="alt"><a href="/gizlilik/">Gizlilik</a></p>
   </div>
 </footer>
 
 <style>
   footer {
-    padding-block: var(--space-4);
-    background: var(--hamur);
+    margin: var(--space-1);
+    padding-block: var(--space-5) var(--space-4);
+    border-radius: var(--kose-buyuk);
+    background: var(--leylak);
   }
 
-  a {
+  .kapsayici {
+    display: grid;
+    gap: var(--space-4);
+    padding-inline: var(--space-1);
+  }
+
+  .siparis {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
+  .logo {
+    width: 8rem;
+    height: auto;
+  }
+
+  .siparis p {
+    font-family: var(--font-baslik);
+    font-size: var(--step-2);
+    font-weight: 900;
+    line-height: 1.08;
+  }
+
+  .link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -50,21 +81,21 @@ import { instagramUrl, orderUrl, site } from "../data/site";
 
   dt {
     font-family: var(--font-baslik);
-    font-size: var(--step-1);
-    font-weight: 700;
+    font-weight: 900;
   }
 
   dd {
     margin: 0;
   }
 
-  .alt {
-    margin-top: var(--space-3);
-  }
-
   @media (min-width: 48rem) {
+    .siparis {
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+    }
+
     dl {
-      grid-template-columns: 2fr 1.5fr 2fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: var(--space-4);
     }
   }

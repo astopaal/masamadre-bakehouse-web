@@ -1,18 +1,27 @@
 :root {
-  --un: #f2f3ef;
-  --hamur: #e4ddcb;
-  --kabuk: #2a1a12;
-  --kul: #5c524b;
-  --murekkep: #1f3f66;
-  --basak: #d6a23e;
+  --sut: #fffaf5;
+  --patlican: #3b1f3a;
+  --patlican-acik: #694866;
+  --mercan: #ff8a70;
 
-  --font-baslik: "Bricolage Grotesque Variable", sans-serif;
-  --font-metin: "Literata Variable", serif;
+  --tereyagi: #ffe59e;
+  --seftali: #ffd0b8;
+  --fistik: #d3e8bd;
+  --leylak: #dfd3f7;
 
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --step-1: clamp(1.25rem, 1.18rem + 0.35vw, 1.5rem);
-  --step-2: clamp(1.56rem, 1.4rem + 0.8vw, 2.125rem);
-  --step-3: clamp(2.2rem, 1.7rem + 2.4vw, 4rem);
+  --un: #fff3dc;
+  --hamur: #f3d6a2;
+  --kabuk: #d98f4e;
+  --kabuk-koyu: #a85f35;
+  --cavdar: #7d4f3f;
+
+  --font-baslik: "Nunito Variable", sans-serif;
+  --font-metin: "Nunito Variable", sans-serif;
+
+  --step-0: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --step-1: clamp(1.3rem, 1.22rem + 0.4vw, 1.6rem);
+  --step-2: clamp(2rem, 1.7rem + 1.5vw, 3.25rem);
+  --step-3: clamp(2.5rem, 1.7rem + 3.6vw, 4.75rem);
 
   --space-1: 0.5rem;
   --space-2: 1rem;
@@ -20,6 +29,10 @@
   --space-4: 3rem;
   --space-5: clamp(4rem, 3rem + 5vw, 7rem);
 
-  --olcu: 65ch;
-  --radius: 4px;
+  --olcu: 60ch;
+  --menu: 4rem;
+
+  --kose: 1.5rem;
+  --kose-buyuk: clamp(2.5rem, 1.5rem + 5vw, 6rem);
+  --hap: 100vmax;
 }

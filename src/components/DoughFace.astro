@@ -1,0 +1,19 @@
+---
+interface Props {
+  uykulu?: boolean;
+}
+
+const { uykulu = false } = Astro.props;
+// Uyuyan hamurun göz kapağı aşağı, uyanığınki yukarı kıvrılır.
+const goz = uykulu ? "q14 14 28 0" : "q14 -18 28 0";
+---
+
+<g fill="none" stroke="var(--patlican)" stroke-width="7" stroke-linecap="round">
+  <path d={`M-72 0${goz}`}></path>
+  <path d={`M44 0${goz}`}></path>
+  <path d={uykulu ? "M-9 24q9 7 18 0" : "M-18 18q18 24 36 0"}></path>
+  <g fill="var(--mercan)" stroke="none" opacity="0.6">
+    <ellipse cx="-88" cy="26" rx="17" ry="11"></ellipse>
+    <ellipse cx="88" cy="26" rx="17" ry="11"></ellipse>
+  </g>
+</g>

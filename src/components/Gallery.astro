@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import basakCizik from "../assets/galeri/basak-cizik.webp";
+import caydanlik from "../assets/galeri/caydanlik.webp";
+import cicekDesenli from "../assets/galeri/cicek-desenli.webp";
+import tencere from "../assets/galeri/tencere.webp";
+
+const fotograflar = [
+  { src: tencere, alt: "Pişirme kâğıdı serili tencerede, haç biçiminde açılmış unlu kabuklu somun" },
+  { src: basakCizik, alt: "Kabuğuna başak desenleri çizilmiş büyük somun" },
+  { src: cicekDesenli, alt: "Çizgili örtü üstünde, kabuğuna çiçek deseni çizilmiş yuvarlak somun" },
+  { src: caydanlik, alt: "Ortadan kesilmiş koyu renkli ekmek ve iki dilimi" },
+];
+---
+
+<section class="kapsayici" aria-labelledby="firindan-cikanlar">
+  <h2 id="firindan-cikanlar">Fırından çıkanlar</h2>
+  <ul>
+    {
+      fotograflar.map(({ src, alt }) => (
+        <li>
+          <Image src={src} alt={alt} widths={[320, 480, 700]} sizes="(min-width: 64rem) 17rem, 50vw" />
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: var(--space-4);
+    padding-bottom: var(--space-5);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Fotoğraflar fırın ağzı gibi kemerlidir. */
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    border-radius: 50% 50% var(--kose) var(--kose) / 40% 40% var(--kose) var(--kose);
+    object-fit: cover;
+  }
+
+  @media (min-width: 48rem) {
+    ul {
+      gap: var(--space-2);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    ul {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

@@ -1,41 +1,40 @@
 ---
-import { site } from "../data/site";
-
-const links = [
-  { href: "/#ekmekler", label: "Ekmekler" },
-  { href: "/hikayemiz/", label: "Hikâyemiz" },
-];
-const { pathname } = Astro.url;
+import { Image } from "astro:assets";
+import logo from "../assets/logo.webp";
+import { orderUrl, site } from "../data/site";
 ---
 
 <header>
-  <div class="kapsayici satir">
-    <a class="logo" href="/">{site.name}</a>
-    <nav aria-label="Ana menü">
-      <ul>
-        {
-          links.map(({ href, label }) => (
-            <li>
-              <a class="link" href={href} aria-current={pathname.startsWith(href) ? "true" : undefined}>
-                {label}
-              </a>
-            </li>
-          ))
-        }
-        <li><a class="buton" href="/siparis/">Sipariş ver</a></li>
-      </ul>
-    </nav>
-  </div>
+  <a class="logo" href="/">
+    <Image src={logo} alt="" width={48} densities={[1, 2, 3]} loading="eager" />
+    {site.name}
+  </a>
+  <nav aria-label="Ana menü">
+    <ul>
+      <li class="genis"><a class="link" href="/#ekmekler">Ekmekler</a></li>
+      <li><a class="buton" href={orderUrl}>Sipariş ver</a></li>
+    </ul>
+  </nav>
 </header>
 
 <style>
-  .satir {
+  header {
+    position: sticky;
+    top: var(--space-2);
+    z-index: 2;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    column-gap: var(--space-4);
-    padding-block: var(--space-2);
+    gap: var(--space-1);
+    width: min(100% - 2 * var(--space-2), 72rem);
+    height: var(--menu);
+    margin: var(--space-2) auto calc(-1 * (var(--menu) + var(--space-2)));
+    padding-inline: var(--space-1);
+    border-radius: var(--hap);
+    background: var(--sut);
+    box-shadow: 0 0.25rem 1.25rem color-mix(in srgb, var(--patlican) 14%, transparent);
+    font-family: var(--font-baslik);
+    font-weight: 800;
   }
 
   .logo,
@@ -43,14 +42,19 @@ const { pathname } = Astro.url;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: var(--kabuk);
     text-decoration: none;
   }
 
+  /* Dar ekranda "Bakehouse" alt satıra iner. */
   .logo {
-    font-family: var(--font-baslik);
-    font-size: var(--step-1);
-    font-weight: 700;
+    gap: var(--space-1);
+    line-height: 1.05;
+  }
+
+  .logo img {
+    flex: none;
+    width: 3rem;
+    height: 3rem;
   }
 
   .logo:hover,
@@ -58,32 +62,42 @@ const { pathname } = Astro.url;
     text-decoration: underline;
   }
 
-  .link[aria-current] {
-    text-decoration: underline 3px var(--murekkep);
-  }
-
-  nav {
-    flex: 1 1 auto;
-  }
-
   ul {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-2);
+    gap: var(--space-1);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  /* Telefonda ekmekler zaten girişin hemen altında; menüde yer sipariş butonuna kalır. */
+  .genis {
+    display: none;
+  }
+
+  .buton {
+    padding-inline: var(--space-2);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 30rem) {
+    .genis {
+      display: block;
+    }
+
+    .buton {
+      padding-inline: var(--space-3);
+    }
+  }
+
   @media (min-width: 48rem) {
-    nav {
-      flex-grow: 0;
+    .logo {
+      font-size: var(--step-1);
     }
 
     ul {
-      column-gap: var(--space-3);
+      gap: var(--space-3);
     }
   }
 </style>

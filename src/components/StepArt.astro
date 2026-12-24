@@ -1,0 +1,73 @@
+---
+import type { Cizim } from "../data/firin-saati";
+import DoughFace from "./DoughFace.astro";
+
+interface Props {
+  cizim: Cizim;
+}
+
+const { cizim } = Astro.props;
+---
+
+<svg viewBox="0 0 120 120" aria-hidden="true">
+  {
+    cizim === "kavanoz" ? (
+      <>
+        <rect x="28" y="30" width="64" height="72" rx="16" fill="var(--sut)" />
+        <path fill="var(--hamur)" d="M34 58c8-7 14 3 26-2s18-4 26 2v26c0 8-4 12-12 12H46c-8 0-12-4-12-12Z" />
+        <g fill="var(--un)">
+          <circle cx="48" cy="72" r="5" />
+          <circle cx="68" cy="68" r="4" />
+          <circle cx="74" cy="84" r="6" />
+          <circle cx="56" cy="86" r="3.5" />
+        </g>
+        <rect x="32" y="18" width="56" height="15" rx="7" fill="var(--kabuk)" />
+      </>
+    ) : cizim === "kase" ? (
+      <>
+        <path fill="var(--un)" d="M22 66c0-26 16-40 38-40s38 14 38 40Z" />
+        <g transform="translate(60 48) scale(0.25)">
+          <DoughFace />
+        </g>
+        <path fill="var(--leylak)" d="M14 60h92c4 0 6 2 6 6-2 24-20 36-52 36S10 90 8 66c0-4 2-6 6-6Z" />
+      </>
+    ) : cizim === "sepet" ? (
+      <>
+        <path fill="var(--un)" d="M20 62c4-22 20-32 40-32s36 10 40 32Z" />
+        <path fill="var(--kabuk)" d="M14 58h92c4 0 6 3 5 6l-8 26c-2 8-6 10-14 10H31c-8 0-12-2-14-10L9 64c-1-3 1-6 5-6Z" />
+        <g fill="none" stroke="var(--kabuk-koyu)" stroke-width="5" stroke-linecap="round">
+          <path d="M22 72h76M27 86h66" />
+        </g>
+      </>
+    ) : cizim === "buzdolabi" ? (
+      <>
+        <rect x="22" y="8" width="76" height="104" rx="16" fill="var(--sut)" />
+        <rect x="30" y="38" width="60" height="66" rx="10" fill="var(--leylak)" />
+        <path fill="var(--un)" d="M36 94c0-20 9-32 24-32s24 12 24 32Z" />
+        <g transform="translate(60 81) scale(0.17)">
+          <DoughFace uykulu />
+        </g>
+        <path
+          fill="none"
+          stroke="var(--patlican)"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M72 46h9l-9 10h9M34 23h18"
+        />
+      </>
+    ) : (
+      <>
+        <rect x="12" y="14" width="96" height="94" rx="18" fill="var(--patlican-acik)" />
+        <rect x="22" y="42" width="76" height="54" rx="12" fill="var(--patlican)" />
+        <path fill="var(--kabuk)" d="M32 88c0-20 11-32 28-32s28 12 28 32Z" />
+        <path fill="none" stroke="var(--un)" stroke-width="4" stroke-linecap="round" d="M48 72q12-8 24 0" />
+        <g fill="var(--un)">
+          <circle cx="32" cy="28" r="5" />
+          <circle cx="50" cy="28" r="5" />
+          <rect x="68" y="25" width="28" height="6" rx="3" />
+        </g>
+      </>
+    )
+  }
+</svg>

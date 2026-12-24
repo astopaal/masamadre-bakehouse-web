@@ -1,45 +1,27 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { gunMetni } from "../data/gunler";
-import { site, whatsappLink } from "../data/site";
+import BreadCard from "./BreadCard.astro";
 
 interface Props {
-  ekmekler: CollectionEntry<"ekmekler">["data"][];
+  ekmekler: CollectionEntry<"ekmekler">[];
 }
 
 const { ekmekler } = Astro.props;
-const tl = new Intl.NumberFormat("tr-TR", {
-  style: "currency",
-  currency: "TRY",
-  trailingZeroDisplay: "stripIfInteger",
-});
-
-const satirlar = ekmekler.map(({ ad, gunler, gramaj, fiyat }) => ({
-  ad,
-  ayrinti: [gunler && gunMetni(gunler), gramaj && `${gramaj} g`, fiyat && tl.format(fiyat)]
-    .filter(Boolean)
-    .join(", "),
-  askUrl: whatsappLink(site.whatsapp, `Merhaba, ${ad} hakkında bilgi almak istiyorum.`),
-}));
 ---
 
 <section class="kapsayici" aria-labelledby="ekmekler">
   <h2 id="ekmekler">Ekmeklerimiz</h2>
   {
-    satirlar.length > 0 ? (
+    ekmekler.length > 0 ? (
       <>
         <p>
           Gramaj, fiyat, çıktığı günler ve içindekiler için WhatsApp'tan yaz. Alerjin varsa sipariş
           vermeden önce mutlaka sor.
         </p>
         <ul>
-          {satirlar.map(({ ad, ayrinti, askUrl }) => (
+          {ekmekler.map((ekmek) => (
             <li>
-              <h3>{ad}</h3>
-              {ayrinti && <p class="ayrinti">{ayrinti}</p>}
-              <a href={askUrl} aria-label={`WhatsApp'tan bilgi al: ${ad}`}>
-                WhatsApp'tan bilgi al
-              </a>
+              <BreadCard ekmek={ekmek} />
             </li>
           ))}
         </ul>
@@ -53,42 +35,68 @@ const satirlar = ekmekler.map(({ ad, gunler, gramaj, fiyat }) => ({
 <style>
   section {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-2);
     padding-block: var(--space-5);
   }
 
   ul {
-    margin: 0;
+    --cizim-eni: 34%;
+
+    display: grid;
+    gap: var(--space-1);
+    margin: var(--space-2) 0 0;
     padding: 0;
-    border-bottom: 1px solid var(--kabuk);
     list-style: none;
   }
 
   li {
-    padding-block: var(--space-2) var(--space-1);
-    border-top: 1px solid var(--kabuk);
+    border-radius: var(--kose);
   }
 
-  .ayrinti {
-    color: var(--kul);
+  /* Kartlar birlikte tek bir somun gibi durur: yalnız dış köşeler çok yuvarlak. */
+  li:first-child {
+    border-start-start-radius: var(--kose-buyuk);
+    border-start-end-radius: var(--kose-buyuk);
   }
 
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+  li:last-child {
+    border-end-start-radius: var(--kose-buyuk);
+    border-end-end-radius: var(--kose-buyuk);
   }
 
   @media (min-width: 48rem) {
-    li {
-      display: flex;
-      gap: var(--space-3);
-      align-items: center;
-      padding-block: var(--space-1);
+    ul {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2);
     }
 
-    h3 {
-      flex: 1;
+    li:first-child:not(:last-child) {
+      border-start-end-radius: var(--kose);
+    }
+
+    li:nth-child(2) {
+      border-start-end-radius: var(--kose-buyuk);
+    }
+
+    li:nth-last-child(2):nth-child(odd) {
+      border-end-start-radius: var(--kose-buyuk);
+    }
+
+    li:last-child:nth-child(even) {
+      border-end-start-radius: var(--kose);
+    }
+
+    /* Ekmek sayısı tekse son kart satırı doldurur, çizimi diğerleriyle aynı boyda kalır. */
+    li:last-child:nth-child(odd) {
+      --cizim-eni: 20%;
+
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    ul {
+      --cizim-eni: 42%;
     }
   }
 </style>

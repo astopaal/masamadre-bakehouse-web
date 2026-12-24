@@ -1,6 +1,5 @@
 ---
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/literata";
+import "@fontsource-variable/nunito";
 import "../styles/tokens.css";
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
@@ -24,7 +23,8 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
@@ -47,12 +47,12 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
   .atla {
     position: absolute;
     inset: var(--space-1) auto auto var(--space-1);
-    z-index: 1;
+    z-index: 3;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     padding: var(--space-1) var(--space-2);
-    background: var(--un);
+    background: var(--sut);
     transform: translateY(-200%);
   }
 

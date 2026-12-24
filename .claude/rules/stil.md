@@ -13,14 +13,14 @@ paths:
 ```css
 /* Doğru */
 .buton {
-  background: var(--murekkep);
-  color: var(--un);
+  background: var(--mercan);
+  color: var(--patlican);
   padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius);
+  border-radius: var(--hap);
   min-height: 44px;
 }
-.buton:focus-visible { outline: 3px solid var(--murekkep); outline-offset: 3px; }
+.buton:focus-visible { outline: 3px solid var(--patlican); outline-offset: 3px; }
 
 /* Yanlış */
-#hero .btn { background: #1f3f66 !important; }
+#hero .btn { background: #ff8a70 !important; }
 ```

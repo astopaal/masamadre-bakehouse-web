@@ -1,42 +1,60 @@
 # Tasarım sistemi
 
 ## Fikir
-"Fırının tezgâhı": un beyazı zemin, koyu kabuk rengi yazı, un çuvalı damgasının mürekkep mavisi.
-Akılda kalacak **tek** öğe: ekmeğin mayadan fırına yolculuğunu gösteren **fırın saati** zaman çizelgesi.
-Geri kalan her şey sakin durur.
+"Kabaran hamur": pastel, yumuşak, oyunbaz. Kurumsal site değil, mahalle fırını.
+Akılda kalacak öğe: **uyuyan hamur**. Açılışta kabarır, buzdolabında uyur, girişte gerçek bir somun olarak yuvarlanıp gelir.
+Gerekçesi gerçek yapım biçimi: hamur soğukta saatlerce bekler (bkz. `brief.md`).
+
+Ayar: ENERGY 3 / RHYTHM 2 / MOTION 2. Hedef kişi: telefondan bakıp WhatsApp'tan yazacak müşteri.
 
 ## Renkler
 | Token | Hex | Kullanım |
 |---|---|---|
-| `--un` | `#F2F3EF` | Sayfa zemini |
-| `--hamur` | `#E4DDCB` | İkincil yüzey |
-| `--kabuk` | `#2A1A12` | Ana metin, koyu bölüm |
-| `--kul` | `#5C524B` | İkincil metin |
-| `--murekkep` | `#1F3F66` | Bağlantı, buton, odak halkası |
-| `--basak` | `#D6A23E` | Yalnız dolgu ve çizgi. **Açık zeminde metin rengi olamaz** (kontrast yetersiz). |
+| `--sut` | `#FFFAF5` | Sayfa zemini, menü |
+| `--patlican` | `#3B1F3A` | Ana metin, odak halkası |
+| `--patlican-acik` | `#694866` | İkincil metin, fırın çizimi |
+| `--mercan` | `#FF8A70` | **Yalnız sipariş butonu** ve çizimlerde yanak. Üstündeki yazı `--patlican` (beyaz yazı okunmaz). |
+| `--tereyagi` | `#FFE59E` | Giriş, tam buğdaylı |
+| `--seftali` | `#FFD0B8` | Cevizli, fırın saati daireleri |
+| `--fistik` | `#D3E8BD` | Karışık tahıllı |
+| `--leylak` | `#DFD3F7` | Çavdarlı, açılış, footer |
+| `--un` `--hamur` `--kabuk` `--kabuk-koyu` `--cavdar` | | Çizimler (pastel renkler de çizimde kullanılabilir) |
+
+Her ekmeğin kendi rengi vardır. Yeni ekmek eklenince `BreadCard.astro` içindeki `renkler` listesine rengi,
+`BreadArt.astro` içine çizimi eklenir; eklenmezse kart nötr `--un` rengiyle ve sade somunla çıkar. İki yazı rengi de bütün pastellerde en az 4,5:1 kontrast verir.
+`--patlican-acik` mercan üstünde kullanılmaz (3,4:1).
 
 ## Tipografi
-- Başlık: **Bricolage Grotesque** (el yapımı, hafif düzensiz karakter)
-- Metin: **Literata** (uzun okumada rahat)
-- İkisi de `latin-ext` içerir. `ğ ş ı İ` mutlaka test edilir.
+- Tek font: **Nunito**. Başlıkta 900, butonda 800, metinde 500. Uçları hamur gibi yuvarlak, küçük boyda rahat okunur.
+- Yeni font seçerken `latin-ext` dosyasının olması yetmez: `ğ Ğ ş Ş İ` harfleri fontta gerçekten var mı bakılır
+  (Fredoka bu yüzden elendi).
 
 ## tokens.css
 ```css
 :root {
-  --un: #f2f3ef;
-  --hamur: #e4ddcb;
-  --kabuk: #2a1a12;
-  --kul: #5c524b;
-  --murekkep: #1f3f66;
-  --basak: #d6a23e;
+  --sut: #fffaf5;
+  --patlican: #3b1f3a;
+  --patlican-acik: #694866;
+  --mercan: #ff8a70;
 
-  --font-baslik: "Bricolage Grotesque Variable", sans-serif;
-  --font-metin: "Literata Variable", serif;
+  --tereyagi: #ffe59e;
+  --seftali: #ffd0b8;
+  --fistik: #d3e8bd;
+  --leylak: #dfd3f7;
 
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --step-1: clamp(1.25rem, 1.18rem + 0.35vw, 1.5rem);
-  --step-2: clamp(1.56rem, 1.4rem + 0.8vw, 2.125rem);
-  --step-3: clamp(2.2rem, 1.7rem + 2.4vw, 4rem);
+  --un: #fff3dc;
+  --hamur: #f3d6a2;
+  --kabuk: #d98f4e;
+  --kabuk-koyu: #a85f35;
+  --cavdar: #7d4f3f;
+
+  --font-baslik: "Nunito Variable", sans-serif;
+  --font-metin: "Nunito Variable", sans-serif;
+
+  --step-0: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --step-1: clamp(1.3rem, 1.22rem + 0.4vw, 1.6rem);
+  --step-2: clamp(2rem, 1.7rem + 1.5vw, 3.25rem);
+  --step-3: clamp(2.5rem, 1.7rem + 3.6vw, 4.75rem);
 
   --space-1: 0.5rem;
   --space-2: 1rem;
@@ -44,40 +62,61 @@ Geri kalan her şey sakin durur.
   --space-4: 3rem;
   --space-5: clamp(4rem, 3rem + 5vw, 7rem);
 
-  --olcu: 65ch;
-  --radius: 4px;
+  --olcu: 60ch;
+  --menu: 4rem;
+
+  --kose: 1.5rem;
+  --kose-buyuk: clamp(2.5rem, 1.5rem + 5vw, 6rem);
+  --hap: 100vmax;
 }
 ```
 
-## Yerleşim
-Sola hizalı. Ortalanmış metin yalnızca tek satırlık notlarda.
+## Köşeler
+- `--hap`: buton ve menü
+- `--kose-buyuk`: giriş, footer ve ekmek ızgarasının dış köşeleri
+- `--kose`: ızgaranın iç köşeleri, galeri fotoğraflarının alt köşeleri
 
+## Yerleşim
 Ana sayfa:
 ```
-[Logo]                        Ekmekler  Hikâyemiz  [Sipariş ver]
-+---------------------------+-----------------------------------+
-| Büyük başlık              |                                   |
-| Bugün/sıradaki fırın günü |   Ekmek kesiti fotoğrafı (tam)    |
-| [Sipariş ver]             |                                   |
-+---------------------------+-----------------------------------+
-Bu hafta fırından: liste (ad, gün, gramaj, fiyat), kart ızgarası değil
-Fırın saati: ●——●——————●———————●   (gerçek adım ve süreler)
-Adres, saatler, iletişim
-```
-Mobilde tek sütun: önce fotoğraf, sonra başlık. "Sipariş ver" ilk ekranda görünür.
+Açılış: uyuyan hamur kabarır, perde yukarı kalkar (2 saniyeden kısa)
 
-## Fotoğraf kuralları
-- Yalnız fırının kendi fotoğrafları. Stok veya yapay zekâ üretimi ekmek görseli **kullanılmaz** (müşteri aldığı ürünü görmeli).
-- Pencere ışığı, tek yönden. En az 2000 px geniş.
-- Gereken çekimler: kesit, bütün somunlar, maya kavanozu, eller ve hamur, dükkân önü.
-- Fotoğraf yoksa `--hamur` renkli, üzerinde "Fotoğraf eklenecek" yazan yer tutucu.
+(  Masa Madre        Ekmekler [Sipariş ver]  )   <- sayfayla kayan hap menü
+/-----------------------------------------------\
+| tereyağı sarısı                               |
+| Büyük başlık                                  |
+| [WhatsApp'tan sipariş ver]  (gerçek somun) |
+\-----------------------------------------------/
+/-----------------------\ /---------------------\
+| Cevizli     ( tabak ) | | Çavdarlı  ( tabak ) |
+\-----------------------/ \---------------------/   <- dördü birlikte, haç atılmış
+/-----------------------\ /---------------------\      tek bir somun gibi durur
+| Karışık     ( tabak ) | | Tam buğday ( tabak )|
+\-----------------------/ \---------------------/
+Fırın saati: beş çizim, dalgalı kesik çizgiyle bağlı (gerçek adım ve süreler)
+Fırından çıkanlar: fırın ağzı gibi kemerli fotoğraflar
+/---------------- leylak footer ----------------\
+```
+Mobilde tek sütun: önce başlık ve buton, sonra somun. "Sipariş ver" menüde hep görünür.
+Menü sayfanın üstüne biner: yeni sayfanın ilk bölümü üstten `--menu` kadar boşluk bırakır.
+
+## Hareket
+- Açılış oturumda bir kez oynar. `prefers-reduced-motion` açıksa hiç görünmez.
+- Üzerine gelince tabak hafifçe büyür. Sonsuz döngü ve her bölümde fade-in yok.
+
+## Çizim ve fotoğraf
+- Ekmek çizimleri düz ve bellidir, fotoğraf gibi görünmez; müşteri çizimi gerçek ürün sanmamalı.
+- Çizimde ekmeğin adından çıkmayan malzeme gösterilmez.
+- Ekmek kartında çizim de fotoğraf da aynı yuvarlak tabakta durur. Fotoğraf `gorsel` alanıyla eklenir, çizimin yerine geçer.
+- Yalnız fırının kendi fotoğrafı: pencere ışığı, tek yönden, en az 2000 px geniş.
+  Stok veya yapay zekâ üretimi ekmek fotoğrafı **kullanılmaz**.
 
 ## Yapma
-- Her bölüme aynı yuvarlak köşeli, gölgeli kart
+- Kutulara gölge vermek (yalnız menüde var, "üstte duruyor" demektir; ekmek çizimlerinin yere düşen gölgesi serbest)
+- Mercanı süs olarak kullanmak
 - Başlık üstünde büyük harfli küçük etiket
-- Kaydırdıkça her bölümde fade-in
 - Başlıkta tek kelimeyi farklı renk/italik yapmak
-- Süs amaçlı gradyan, buğday ikonu yağmuru
+- Gradyan, emoji, buğday ikonu yağmuru
 
 ## Metin tonu
 Sade, sıcak, somut. "Eşsiz lezzet yolculuğu" değil, "36 saat mayalanır, salı ve cuma çıkar" (süre örnektir; gerçeğini brief'ten al).

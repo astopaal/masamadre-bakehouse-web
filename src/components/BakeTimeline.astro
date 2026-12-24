@@ -1,37 +1,38 @@
 ---
 import type { Adim } from "../data/firin-saati";
+import BakeStep from "./BakeStep.astro";
 
 interface Props {
   adimlar: Adim[];
 }
 
 const { adimlar } = Astro.props;
-// Her sütuna adı sığacak kadar yer ayrılır, kalan yer en uzun süreye göre orantılı dağıtılır.
-// Yüzde sınırı, adım sayısı artınca satırın taşmasını önler. Son adımdan sonra çizgi yoktur.
-const enAzGenislik = `min(10rem, ${100 / adimlar.length}%)`;
-const kolonlar = adimlar
-  .map(({ saat }, i) =>
-    i === adimlar.length - 1
-      ? `minmax(${enAzGenislik}, 12rem)`
-      : `minmax(${enAzGenislik}, ${saat?.enCok ?? 0}fr)`,
-  )
-  .join(" ");
+// Geniş ekranda çizimleri sırayla yukarı ve aşağı bağlayan dalga. Her sütun 100 birimdir.
+const dalga = adimlar
+  .map((_, i) => {
+    const x = i * 100 + 50;
+    const y = i % 2 === 0 ? 0 : 100;
+    return i === 0 ? `M${x} ${y}` : `C${x - 50} ${100 - y} ${x - 50} ${y} ${x} ${y}`;
+  })
+  .join("");
 ---
 
-<section aria-labelledby="firin-saati">
-  <div class="kapsayici">
-    <h2 id="firin-saati">Fırın saati</h2>
-    <ol style={`--kolonlar: ${kolonlar}`}>
+<section class="kapsayici" aria-labelledby="firin-saati">
+  <h2 id="firin-saati">Fırın saati</h2>
+  <div class="yol" style={`--adet: ${adimlar.length}`}>
+    <svg
+      class="dalga"
+      viewBox={`0 0 ${adimlar.length * 100} 100`}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d={dalga} vector-effect="non-scaling-stroke"></path>
+    </svg>
+    <ol>
       {
-        adimlar.map(({ ad, aciklama, saat }) => (
-          <li style={`--saat: ${saat?.enCok ?? 0}`}>
-            <h3>{ad}</h3>
-            {saat && (
-              <p class="sure">
-                {saat.enAz}–{saat.enCok} saat
-              </p>
-            )}
-            <p>{aciklama}</p>
+        adimlar.map((adim) => (
+          <li>
+            <BakeStep adim={adim} />
           </li>
         ))
       }
@@ -41,88 +42,106 @@ const kolonlar = adimlar
 
 <style>
   section {
-    --nokta: 1rem;
-    --cizgi: 3px;
+    --cap: 6rem;
 
-    padding-block: var(--space-5);
-    background: var(--kabuk);
-    color: var(--un);
-  }
-
-  .kapsayici {
     display: grid;
     gap: var(--space-4);
+    padding-bottom: var(--space-5);
+  }
+
+  .yol {
+    position: relative;
+  }
+
+  .dalga {
+    display: none;
   }
 
   ol {
-    display: grid;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* Mobilde çizgi dikeydir; 1 saat, --space-1'in yarısı kadar uzatır. */
   li {
+    --alt: var(--space-4);
+    --orta: calc((100% - var(--alt)) / 2);
+
     position: relative;
-    padding-left: var(--space-4);
-    padding-bottom: calc(var(--space-3) + var(--saat) / 2 * var(--space-1));
+    display: grid;
+    grid-template-columns: var(--cap) 1fr;
+    gap: var(--space-2);
+    align-items: center;
+    padding-bottom: var(--alt);
   }
 
   li:last-child {
-    padding-bottom: 0;
+    --alt: 0rem;
   }
 
-  .sure {
-    font-size: var(--step-1);
-  }
-
-  li::before,
+  /* Mobilde noktalı çizgi her çizimin ortasından yukarı ve aşağı uzanır. */
+  li:not(:first-child)::before,
   li:not(:last-child)::after {
     content: "";
     position: absolute;
-    background: var(--basak);
+    left: calc(var(--cap) / 2 - 2px);
+    border-left: 4px dotted var(--kabuk);
   }
 
   li::before {
-    top: 0.35rem;
-    left: 0;
-    width: var(--nokta);
-    height: var(--nokta);
-    border-radius: 50%;
+    top: 0;
+    height: var(--orta);
   }
 
-  li:not(:last-child)::after {
-    top: 0.35rem;
-    bottom: -0.35rem;
-    left: calc((var(--nokta) - var(--cizgi)) / 2);
-    width: var(--cizgi);
+  li::after {
+    top: var(--orta);
+    bottom: 0;
   }
 
   @media (min-width: 64rem) {
-    ol {
-      grid-template-columns: var(--kolonlar);
+    section {
+      --cap: 9rem;
+      --kayma: 5rem;
     }
 
-    li,
-    li:last-child {
-      padding: var(--space-4) var(--space-2) 0 0;
-    }
-
-    /* Dar sütunda uzun adım adı kelime ortasından bölünmesin. */
-    h3 {
-      font-size: var(--step-0);
-    }
-
-    li::before {
-      top: 0;
-    }
-
-    li:not(:last-child)::after {
-      top: calc((var(--nokta) - var(--cizgi)) / 2);
-      bottom: auto;
+    .dalga {
+      position: absolute;
+      top: calc(var(--cap) / 2);
       left: 0;
+      display: block;
       width: 100%;
-      height: var(--cizgi);
+      height: var(--kayma);
+      overflow: visible;
+    }
+
+    .dalga path {
+      fill: none;
+      stroke: var(--kabuk);
+      stroke-width: 4px;
+      stroke-linecap: round;
+      stroke-dasharray: 1 12;
+    }
+
+    ol {
+      display: grid;
+      grid-template-columns: repeat(var(--adet), 1fr);
+    }
+
+    li {
+      grid-template-columns: 1fr;
+      align-content: start;
+      justify-items: center;
+      padding: 0 var(--space-1);
+      text-align: center;
+    }
+
+    li:nth-child(even) {
+      padding-top: var(--kayma);
+    }
+
+    li:not(:first-child)::before,
+    li:not(:last-child)::after {
+      display: none;
     }
   }
 </style>

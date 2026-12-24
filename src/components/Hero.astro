@@ -1,8 +1,9 @@
 ---
+import { Image } from "astro:assets";
+import somun from "../assets/somun.webp";
 import type { Gun } from "../data/gunler";
 import { orderUrl } from "../data/site";
 import BakeDay from "./BakeDay.astro";
-import PhotoPlaceholder from "./PhotoPlaceholder.astro";
 
 interface Props {
   gunler: Gun[];
@@ -12,66 +13,98 @@ const { gunler } = Astro.props;
 ---
 
 <section>
-  <div class="metin">
-    <h1>İzmir'de ekşi mayayla ekmek pişiriyoruz</h1>
-    {
-      gunler.length > 0 && (
-        <div class="gun">
-          <BakeDay gunler={gunler} />
-        </div>
-      )
-    }
-    <a class="buton" href={orderUrl}>WhatsApp'tan sipariş ver</a>
+  <div class="kapsayici">
+    <div class="metin">
+      <h1>İzmir'de ekşi mayayla ekmek pişiriyoruz</h1>
+      {
+        gunler.length > 0 && (
+          <div class="gun">
+            <BakeDay gunler={gunler} />
+          </div>
+        )
+      }
+      <a class="buton" href={orderUrl}>WhatsApp'tan sipariş ver</a>
+    </div>
   </div>
-  <div class="foto">
-    <PhotoPlaceholder konu="ekmek kesiti" />
-  </div>
+  <Image
+    class="somun"
+    src={somun}
+    alt="Kabuğuna çiçek ve yaprak desenleri çizilmiş, unlu yuvarlak somun"
+    widths={[360, 500, 654]}
+    sizes="(min-width: 82rem) 36rem, (min-width: 56rem) 44vw, (min-width: 29rem) 26rem, 92vw"
+    loading="eager"
+    fetchpriority="high"
+  />
 </section>
 
 <style>
   section {
+    position: relative;
     display: grid;
-    grid-template-columns:
-      minmax(var(--space-2), 1fr) minmax(0, 36rem) minmax(0, 36rem)
-      minmax(var(--space-2), 1fr);
+    gap: var(--space-4);
+    margin: var(--space-1);
+    padding-top: calc(var(--menu) + var(--space-4));
+    border-radius: var(--kose-buyuk);
+    background: var(--tereyagi);
+    overflow: hidden;
   }
 
   .metin {
-    grid-column: 2 / 4;
-    grid-row: 2;
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-3);
     justify-items: start;
-    padding-top: var(--space-3);
-  }
-
-  /* balance, dar ekranda "mayayla" kelimesini tek başına bırakıyor. */
-  h1 {
-    text-wrap: wrap;
+    max-width: 36rem;
+    padding-inline: var(--space-1);
   }
 
   .gun {
     font-size: var(--step-1);
   }
 
-  .foto {
-    grid-column: 1 / -1;
-    aspect-ratio: 3 / 2;
+  .buton {
+    min-height: 3.5rem;
   }
 
-  @media (min-width: 48rem) {
-    .metin {
-      grid-column: 2;
-      grid-row: 1;
-      align-self: end;
-      gap: var(--space-3);
-      padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  .somun {
+    justify-self: center;
+    width: min(92%, 26rem);
+    height: auto;
+    margin-bottom: calc(-1 * var(--space-4));
+  }
+
+  @media (min-width: 56rem) {
+    section {
+      align-items: center;
+      min-height: min(100dvh - 2 * var(--space-1), 48rem);
+      padding-bottom: var(--space-4);
     }
 
-    .foto {
-      grid-column: 3 / -1;
-      aspect-ratio: auto;
-      min-height: 32rem;
+    .buton {
+      font-size: var(--step-1);
+    }
+
+    .somun {
+      position: absolute;
+      right: max(2vw, 50vw - 40rem);
+      bottom: calc(-1 * var(--space-4));
+      width: min(44vw, 36rem);
+      margin: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .somun {
+      animation: yuvarlan 900ms cubic-bezier(0.25, 1.25, 0.5, 1) 1350ms both;
+    }
+
+    :global(.acilis-goruldu) .somun {
+      animation-delay: 0ms;
+    }
+  }
+
+  @keyframes yuvarlan {
+    from {
+      transform: translateY(70%) rotate(-50deg);
     }
   }
 </style>

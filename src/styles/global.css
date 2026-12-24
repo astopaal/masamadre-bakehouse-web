@@ -4,16 +4,22 @@
   box-sizing: border-box;
 }
 
+/* Sabit menü, atlanan başlığı ve klavye odağını örtmesin. */
+html {
+  scroll-padding-top: calc(var(--menu) + var(--space-4));
+}
+
 body {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
   margin: 0;
-  background: var(--un);
-  color: var(--kabuk);
+  background: var(--sut);
+  color: var(--patlican);
   font-family: var(--font-metin);
   font-size: var(--step-0);
-  line-height: 1.6;
+  font-weight: 500;
+  line-height: 1.55;
   overflow-wrap: break-word;
 }
 
@@ -22,7 +28,9 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--font-baslik);
-  line-height: 1.15;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -31,7 +39,6 @@ h1 {
 }
 
 h2 {
-  scroll-margin-top: var(--space-3);
   font-size: var(--step-2);
 }
 
@@ -45,7 +52,7 @@ p {
 }
 
 a {
-  color: var(--murekkep);
+  color: inherit;
   text-underline-offset: 0.2em;
 }
 
@@ -54,7 +61,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--murekkep);
+  outline: 3px solid var(--patlican);
   outline-offset: 3px;
 }
 
@@ -66,26 +73,31 @@ a:hover {
 .buton {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 3rem;
   padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius);
-  background: var(--murekkep);
-  color: var(--un);
+  border-radius: var(--hap);
+  background: var(--mercan);
+  font-family: var(--font-baslik);
+  font-weight: 800;
+  line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
 }
 
 .buton:hover {
-  background: var(--kabuk);
-  text-decoration: underline;
+  background: var(--patlican);
+  color: var(--sut);
 }
 
 .buton:active {
-  text-decoration-thickness: 3px;
+  transform: scale(0.96);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .buton {
-    transition: background-color 120ms ease-out;
+    transition:
+      background-color 150ms ease-out,
+      color 150ms ease-out,
+      transform 150ms ease-out;
   }
 }

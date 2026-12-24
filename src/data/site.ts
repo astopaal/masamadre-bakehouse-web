@@ -2,9 +2,9 @@ interface Site {
   name: string;
   kind: string;
   city: string;
+  district: string;
   whatsapp: string;
   instagram: string;
-  address: string;
   hours: string;
   mapUrl?: string;
 }
@@ -13,10 +13,10 @@ export const site: Site = {
   name: "Masa Madre Bakehouse",
   kind: "Butik ekşi maya fırını",
   city: "İzmir",
+  district: "Çiğli",
   whatsapp: "905535918361",
   instagram: "masamadrebakehouse.2025",
-  address: "[DOLDUR: açık adres ve semt]",
-  hours: "[DOLDUR: açılış saatleri ve kapalı günler]",
+  hours: "08.00–18.00",
 };
 
 export const instagramUrl = `https://www.instagram.com/${site.instagram}/`;

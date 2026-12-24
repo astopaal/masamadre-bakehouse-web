@@ -1,0 +1,40 @@
+---
+import type { Adim } from "../data/firin-saati";
+import StepArt from "./StepArt.astro";
+
+interface Props {
+  adim: Adim;
+}
+
+const { ad, aciklama, cizim, saat } = Astro.props.adim;
+---
+
+<div class="cizim"><StepArt cizim={cizim} /></div>
+<div class="metin">
+  <h3>{ad}</h3>
+  {saat && <p class="sure">{`${saat.enAz}–${saat.enCok} saat`}</p>}
+  <p>{aciklama}</p>
+</div>
+
+<style>
+  .cizim {
+    position: relative;
+    z-index: 1;
+    width: var(--cap);
+    height: var(--cap);
+    padding: calc(var(--cap) / 6);
+    border-radius: 50%;
+    background: var(--seftali);
+    line-height: 0;
+  }
+
+  .metin {
+    display: grid;
+    gap: calc(var(--space-1) / 2);
+  }
+
+  .sure {
+    font-size: var(--step-1);
+    font-weight: 800;
+  }
+</style>

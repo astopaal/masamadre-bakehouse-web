@@ -2,21 +2,26 @@
 import { getCollection } from "astro:content";
 import BakeTimeline from "../components/BakeTimeline.astro";
 import BreadList from "../components/BreadList.astro";
+import Gallery from "../components/Gallery.astro";
 import Hero from "../components/Hero.astro";
+import Splash from "../components/Splash.astro";
 import { firinSaati } from "../data/firin-saati";
 import { instagramUrl, site } from "../data/site";
 import Base from "../layouts/Base.astro";
 
 const yayindakiler = await getCollection("ekmekler", ({ data }) => data.yayinda);
-const ekmekler = yayindakiler
-  .map(({ data }) => data)
-  .sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
+const ekmekler = yayindakiler.sort((a, b) => a.data.ad.localeCompare(b.data.ad, "tr"));
 
 const bakery = {
   "@context": "https://schema.org",
   "@type": "Bakery",
   name: site.name,
-  address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "TR" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: site.district,
+    addressRegion: site.city,
+    addressCountry: "TR",
+  },
   sameAs: [instagramUrl],
 };
 ---
@@ -25,8 +30,10 @@ const bakery = {
   title={`${site.kind}, ${site.city}`}
   description="Masa Madre Bakehouse, İzmir'de butik ekşi maya fırını. Ekmeklerimizi gör, WhatsApp'tan sipariş ver."
 >
-  <Hero gunler={ekmekler.flatMap(({ gunler }) => gunler ?? [])} />
+  <Splash />
+  <Hero gunler={ekmekler.flatMap(({ data }) => data.gunler ?? [])} />
   <BreadList ekmekler={ekmekler} />
   <BakeTimeline adimlar={firinSaati} />
+  <Gallery />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(bakery)} />
 </Base>
